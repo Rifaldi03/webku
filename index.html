@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Kuis Kalkulus</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Master Kalkulus: Edisi Premium</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Nunito', sans-serif; background-color: #062417; color: #ffffff; overscroll-behavior-y: none; touch-action: pan-y; }
+    .font-math { font-family: 'Caveat', cursive; }
+
+    /* Efek Glassmorphism Premium */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    }
+    
+    .glass-glow {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      box-shadow: 0 0 25px rgba(74, 222, 128, 0.15), inset 0 0 15px rgba(74, 222, 128, 0.05);
+    }
+
+    /* Tombol Pilihan Jawaban */
+    .btn-option {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+    .btn-option:hover {
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+    .btn-letter {
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.02) 100%);
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+
+    /* Tombol Petunjuk (Gold) */
+    .gold-btn {
+      background: linear-gradient(to bottom, #facc15, #a16207);
+      border: 1px solid #fef08a;
+      box-shadow: 0 4px 15px rgba(234, 179, 8, 0.4);
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+    .gold-btn:hover:not(:disabled) {
+      background: linear-gradient(to bottom, #fde047, #b45309);
+      box-shadow: 0 6px 20px rgba(234, 179, 8, 0.6);
+    }
+
+    .bg-gradient-custom {
+      background: radial-gradient(circle at 50% 50%, #0c3825 0%, #051c11 100%);
+    }
+
+    /* Animasi Kartu Balik */
+    .perspective { perspective: 1000px; }
+    .card-inner { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; }
+    .card-inner.flipped { transform: rotateY(180deg); }
+    .card-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .card-back { transform: rotateY(180deg); }
+
+    @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-in { animation: slideUp 0.4s ease-out; }
+    
+    @keyframes breakHeart { 0% { transform: scale(1); opacity: 1; } 40% { transform: scale(1.5) rotate(-10deg); filter: grayscale(0%); } 100% { transform: scale(0.5) translateY(20px); opacity: 0; filter: grayscale(100%); } }
+    .heart-break { animation: breakHeart 0.6s ease-out forwards; }
+    
+    @keyframes floatUp { 0% { transform: translateY(0) scale(0.8); opacity: 0; } 20% { transform: translateY(-20px) scale(1.2); opacity: 1; } 80% { transform: translateY(-60px) scale(1); opacity: 1; } 100% { transform: translateY(-80px) scale(0.8); opacity: 0; } }
+    .celebration-pop { position: absolute; font-size: 2.5rem; font-weight: bold; color: #4ade80; text-shadow: 0 0 15px rgba(74, 222, 128, 0.8); animation: floatUp 1.2s ease-out forwards; pointer-events: none; z-index: 50; display: flex; gap: 8px; align-items: center; }
+
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+<body class="h-full bg-gradient-custom text-white">
+  <div id="app" class="h-full w-full relative overflow-hidden flex flex-col items-center justify-center p-2 sm:p-4">
+
+    <div id="landingScreen" class="flex flex-col items-center justify-center text-center animate-in w-full h-full z-10 px-4">
+      <div class="mb-4 relative">
+        <div class="absolute inset-0 bg-green-400 blur-[50px] opacity-20 rounded-full"></div>
+        <i data-lucide="sigma" class="text-green-400 relative z-10 w-20 h-20"></i>
+      </div>
+      <h1 class="text-5xl sm:text-7xl font-bold mb-4 tracking-wide drop-shadow-lg leading-tight font-math text-[#e8e0c8]">Master<br><span class="text-green-400">Kalkulus</span></h1>
+      <p class="text-base sm:text-xl mb-10 opacity-80 max-w-sm uppercase tracking-widest font-bold text-green-100">Taklukkan materi turunan fungsi!</p>
+      
+      <button onclick="goToLevelSelection()" class="w-full max-w-[240px] py-4 rounded-full text-lg font-extrabold flex items-center justify-center gap-2 transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(74,222,128,0.3)] border border-green-400 bg-green-500 text-green-950 uppercase tracking-wider">
+        <i data-lucide="play" style="width:20px;height:20px;fill:currentColor"></i> Mulai Belajar
+      </button>
+    </div>
+
+    <div id="homeScreen" class="hidden flex-col items-center justify-center text-center animate-in w-full h-full z-10 px-4 overflow-y-auto custom-scrollbar py-10 relative">
+      <button onclick="goToLandingPage()" class="absolute top-4 left-4 p-2.5 rounded-full glass-panel text-white hover:bg-white/20 transition-all flex items-center justify-center shadow-md">
+        <i data-lucide="arrow-left" style="width:20px;height:20px;"></i>
+      </button>
+
+      <div class="mb-3 text-green-400 mt-6"><i data-lucide="map" style="width:48px;height:48px;"></i></div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mb-2 tracking-widest uppercase text-green-100 drop-shadow-lg">Pilih Tahap</h2>
+      <p class="text-sm mb-8 opacity-70 max-w-sm font-semibold">Kumpulkan skor 130 untuk membuka tahap berikutnya.</p>
+      
+      <div class="flex flex-col landscape:flex-row w-full max-w-md landscape:max-w-4xl gap-4">
+        
+        <button onclick="startGame('mudah')" class="w-full landscape:flex-1 py-5 px-4 rounded-2xl flex flex-col items-center gap-2 transition-all hover:scale-105 active:scale-95 shadow-lg glass-glow relative overflow-hidden group">
+          <div class="text-green-400 bg-green-900/40 p-3 rounded-full group-hover:scale-110 transition-transform"><i data-lucide="leaf" style="width:28px;height:28px;"></i></div>
+          <span class="text-xl font-extrabold text-green-300 uppercase tracking-widest">Tahap 1: Mudah</span>
+          <span class="text-xs opacity-70 text-white font-semibold">Dasar Aturan Pangkat</span>
+        </button>
+        
+        <button id="btnSedang" onclick="startGame('sedang')" class="w-full landscape:flex-1 py-5 px-4 rounded-2xl flex flex-col items-center gap-2 transition-all glass-panel cursor-not-allowed opacity-50" disabled>
+          <div class="text-gray-400 bg-gray-800/50 p-3 rounded-full"><i id="iconSedang" data-lucide="lock" style="width:28px;height:28px;"></i></div>
+          <span id="textSedang" class="text-xl font-extrabold text-gray-400 uppercase tracking-widest">Tahap 2: Sedang</span>
+          <span id="descSedang" class="text-xs text-yellow-300/80 font-bold">Butuh 130 Poin di Tahap 1</span>
+        </button>
+
+        <button id="btnSulit" onclick="startGame('sulit')" class="w-full landscape:flex-1 py-5 px-4 rounded-2xl flex flex-col items-center gap-2 transition-all glass-panel cursor-not-allowed opacity-50" disabled>
+          <div class="text-gray-400 bg-gray-800/50 p-3 rounded-full"><i id="iconSulit" data-lucide="lock" style="width:28px;height:28px;"></i></div>
+          <span id="textSulit" class="text-xl font-extrabold text-gray-400 uppercase tracking-widest">Tahap 3: Sulit</span>
+          <span id="descSulit" class="text-xs text-yellow-300/80 font-bold">Butuh 130 Poin di Tahap 2</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="gameArea" class="hidden w-full h-full max-w-4xl flex-col z-10 relative pt-2 pb-2">
+      <div id="celebrationContainer" class="absolute inset-0 pointer-events-none flex justify-center items-center z-50"></div>
+
+      <div class="w-full flex justify-between items-center mb-3 px-2 sm:px-4">
+        <button onclick="showExitModal()" class="p-2 rounded-full glass-panel hover:bg-white/10 transition active:scale-95 shadow-md flex-shrink-0">
+          <i data-lucide="arrow-left" style="width:18px;height:18px;"></i>
+        </button>
+        
+        <div class="flex flex-col sm:flex-row items-center flex-grow justify-center gap-1 sm:gap-6 text-xs sm:text-sm font-bold uppercase tracking-widest opacity-90">
+          <span class="text-green-300">TAHAP: <span id="currentLevelDisplay" class="text-white">MUDAH</span></span>
+          <span class="hidden sm:inline opacity-30">|</span>
+          <span id="counter" class="text-white">SOAL 1 DARI 15</span>
+          <span class="hidden sm:inline opacity-30">|</span>
+          <span id="scoreDisplay" class="text-green-300">SKOR: <span class="text-white">0</span></span>
+        </div>
+        
+        <div id="livesContainer" class="flex gap-1 text-sm sm:text-base flex-shrink-0 drop-shadow-[0_0_5px_rgba(239,68,68,0.8)]"></div>
+      </div>
+
+      <div class="w-full flex-grow flex flex-col landscape:flex-row gap-4 sm:gap-6 relative">
+        
+        <div class="w-full h-[40%] landscape:h-full landscape:w-[45%] flex flex-col items-center justify-center flex-shrink-0 relative perspective">
+          <div id="questionInner" class="card-inner absolute inset-0 w-full h-full">
+            
+            <div class="card-face absolute inset-0 glass-glow rounded-2xl flex flex-col p-4 shadow-lg z-10">
+              
+              <div class="w-full text-center flex-shrink-0 mt-1">
+                 <span class="text-[10px] sm:text-xs uppercase tracking-widest font-bold opacity-60">Turunan Dari:</span>
+              </div>
+
+              <div class="w-full flex-grow flex items-center justify-center px-2">
+                 <span id="questionText" class="text-5xl sm:text-6xl font-math font-bold text-center text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">f(x) = x³</span>
+              </div>
+
+              <div class="w-full h-10 flex flex-shrink-0 items-center justify-center relative mb-1">
+                 <button id="clueBtn" onclick="toggleClue()" class="gold-btn absolute m-auto w-max h-max px-6 py-2 rounded-full text-[10px] sm:text-xs font-extrabold flex items-center gap-2 transition-all uppercase tracking-widest text-white disabled:opacity-0 disabled:pointer-events-none z-30">
+                    <i data-lucide="lightbulb" style="width:16px;height:16px;"></i> <span id="clueBtnText">PETUNJUK (3x)</span>
+                 </button>
+                 
+                 <div id="statusIcon" class="absolute inset-0 m-auto flex items-center justify-center opacity-0 transition-opacity duration-300 pointer-events-none z-10 w-full h-full"></div>
+              </div>
+            </div>
+
+            <div class="card-face card-back absolute inset-0 glass-panel rounded-2xl border-yellow-500/40 flex flex-col p-4 shadow-lg z-0" style="background: rgba(30, 40, 20, 0.95);">
+              
+              <div class="w-full flex flex-col items-center flex-shrink-0 mt-1">
+                 <div class="text-yellow-400 mb-1"><i data-lucide="lightbulb" style="width:24px;height:24px;"></i></div>
+                 <span class="text-[10px] uppercase tracking-widest text-yellow-400/80 font-bold">Petunjuk Pengerjaan</span> 
+              </div>
+
+              <div class="w-full flex-grow flex items-center justify-center px-4">
+                 <p id="clueText" class="text-sm sm:text-base font-semibold leading-relaxed text-center text-white w-full m-0">Petunjuk muncul di sini.</p>
+              </div>
+
+              <div class="w-full h-10 flex flex-shrink-0 items-center justify-center mb-1 mt-2">
+                 <button onclick="toggleClue()" class="px-6 py-1.5 rounded-full text-[10px] sm:text-xs font-bold flex items-center gap-2 transition-all border border-white/40 text-white hover:bg-white/20">
+                    <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i> KEMBALI
+                 </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="w-full h-[60%] landscape:h-full landscape:w-[55%] flex flex-col pt-4 sm:pt-2 pb-2 relative z-10">
+          <span class="text-[11px] uppercase tracking-widest mb-3 font-bold opacity-70 text-green-100">PILIH JAWABAN TURUNAN:</span>
+          
+          <div id="optionsContainer" class="flex flex-col gap-3 w-full justify-center">
+            </div>
+
+          <div class="mt-auto pt-4 flex justify-end h-14">
+            <button id="nextBtn" onclick="nextQuestion()" class="hidden w-full sm:w-auto px-8 py-3 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(74,222,128,0.4)] animate-in bg-green-500 text-green-950 uppercase tracking-widest hover:scale-105">
+              Lanjut <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exitModal" class="hidden absolute inset-0 z-[100] bg-black/80 backdrop-blur-md flex flex-col items-center justify-center px-4 animate-in">
+       <div class="glass-panel border-yellow-500/50 rounded-2xl p-6 w-full max-w-xs text-center relative overflow-hidden" style="background: rgba(10, 20, 15, 0.9);">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-yellow-500 shadow-[0_0_10px_#eab308]"></div>
+          <div class="mb-3 text-yellow-400 flex justify-center"><i data-lucide="alert-triangle" style="width:40px;height:40px;"></i></div>
+          <h3 class="text-xl font-bold mb-2 uppercase tracking-widest text-white">Berhenti?</h3>
+          <p class="mb-6 opacity-70 text-sm">Progresmu di tahap ini akan hangus.</p>
+          <div class="flex gap-3 w-full">
+             <button onclick="hideExitModal()" class="flex-1 py-2.5 rounded-xl text-sm font-bold border border-white/20 hover:bg-white/10 transition-all uppercase tracking-wider">Batal</button>
+             <button onclick="confirmExit()" class="flex-1 py-2.5 rounded-xl text-sm font-bold shadow-lg transition-all active:scale-95 bg-red-600/90 text-white uppercase tracking-wider hover:bg-red-500 border border-red-400">Ya, Keluar</button>
+          </div>
+       </div>
+    </div>
+
+    <div id="endScreen" class="hidden flex-col items-center justify-center text-center animate-in w-full max-w-sm z-10 px-4 h-full">
+      <div class="mb-3 relative">
+        <div class="absolute inset-0 bg-yellow-400 blur-xl opacity-30 rounded-full"></div>
+        <i id="endIcon" data-lucide="award" class="text-yellow-400 relative z-10" style="width:70px;height:70px;"></i>
+      </div>
+      <h2 id="endTitle" class="text-4xl font-extrabold mb-1 uppercase tracking-widest text-white drop-shadow-md">Selesai!</h2>
+      <p id="endSubtitle" class="text-sm mb-6 opacity-80">Latihan telah berakhir.</p>
+      
+      <div class="glass-glow p-6 rounded-2xl mb-6 w-full relative">
+        <span id="endLevelTag" class="absolute -top-3 right-4 bg-green-500 text-green-950 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest shadow-[0_0_10px_rgba(74,222,128,0.5)]">MUDAH</span>
+        <p class="text-xs uppercase tracking-widest opacity-80 mb-1 font-bold text-green-200">TOTAL SKOR</p>
+        <p id="finalScore" class="text-6xl font-math font-bold leading-none text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] mb-4">150</p>
+        
+        <div id="passingInfo" class="py-2 px-3 rounded-xl border border-white/20 bg-white/5 text-sm font-bold leading-snug"></div>
+      </div>
+
+      <div id="endButtons" class="flex flex-col gap-3 w-full landscape:flex-row">
+        </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Database Soal
+    const quizData = {
+      mudah: [
+        { q: 'f(x) = x³', clue: "Turunkan pangkat ke depan, kurangi pangkat dengan 1.", opts: ["f'(x) = 3x²", "f'(x) = x²", "f'(x) = 3x"], ans: 0 },
+        { q: 'f(x) = 7', clue: "Turunan dari angka konstanta selalu nol.", opts: ["f'(x) = 0", "f'(x) = 7", "f'(x) = 1"], ans: 0 },
+        { q: 'f(x) = 5x', clue: "Turunan dari x berderajat satu adalah koefisiennya saja.", opts: ["f'(x) = x", "f'(x) = 5", "f'(x) = 0"], ans: 1 },
+        { q: 'f(x) = x⁴', clue: "Pangkat 4 pindah ke depan, sisanya pangkat 3.", opts: ["f'(x) = x³", "f'(x) = 4x²", "f'(x) = 4x³"], ans: 2 },
+        { q: 'f(x) = 2x²', clue: "Kalikan pangkat 2 dengan koefisien 2.", opts: ["f'(x) = 4x", "f'(x) = 2x", "f'(x) = 4x²"], ans: 0 },
+        { q: 'f(x) = x⁻²', clue: "-2 dibawa ke depan, lalu -2 dikurangi 1 adalah -3.", opts: ["f'(x) = -2x⁻¹", "f'(x) = 2x⁻³", "f'(x) = -2x⁻³"], ans: 2 },
+        { q: 'f(x) = sin(x)', clue: "Turunan sinus adalah kosinus positif.", opts: ["f'(x) = cos(x)", "f'(x) = -cos(x)", "f'(x) = -sin(x)"], ans: 0 },
+        { q: 'f(x) = eˣ', clue: "Turunan eˣ selalu sama dengan bentuk aslinya.", opts: ["f'(x) = xeˣ", "f'(x) = eˣ", "f'(x) = e"], ans: 1 },
+        { q: 'f(x) = x', clue: "Sama seperti 1x, turunannya adalah 1.", opts: ["f'(x) = 1", "f'(x) = 0", "f'(x) = x"], ans: 0 },
+        { q: 'f(x) = 3x³', clue: "Kalikan koefisien 3 dengan pangkat 3.", opts: ["f'(x) = 9x", "f'(x) = 6x²", "f'(x) = 9x²"], ans: 2 },
+        { q: 'f(x) = cos(x)', clue: "Turunan kosinus adalah negatif sinus.", opts: ["f'(x) = sin(x)", "f'(x) = -cos(x)", "f'(x) = -sin(x)"], ans: 2 },
+        { q: 'f(x) = x⁵', clue: "Pangkat 5 turun menjadi koefisien.", opts: ["f'(x) = 5x⁴", "f'(x) = 4x⁵", "f'(x) = x⁴"], ans: 0 },
+        { q: 'f(x) = 10x²', clue: "10 dikali pangkat 2 adalah 20.", opts: ["f'(x) = 20x²", "f'(x) = 10x", "f'(x) = 20x"], ans: 2 },
+        { q: 'f(x) = -4x', clue: "Fokus pada angka di depan x.", opts: ["f'(x) = 4", "f'(x) = -4", "f'(x) = -4x"], ans: 1 },
+        { q: 'f(x) = ln(x)', clue: "Turunan ln(x) adalah 1 dibagi x.", opts: ["f'(x) = 1/x", "f'(x) = eˣ", "f'(x) = x"], ans: 0 }
+      ],
+      sedang: [
+        { q: 'f(x) = x² + 3x', clue: "Turunkan setiap suku secara terpisah.", opts: ["f'(x) = 2x + 3x", "f'(x) = 2x + 3", "f'(x) = x + 3"], ans: 1 },
+        { q: 'f(x) = 4x³ - 2x²', clue: "Turunkan 4x³, lalu kurangi turunan 2x².", opts: ["f'(x) = 12x² - 4x", "f'(x) = 12x² - 2x", "f'(x) = 7x² - 4x"], ans: 0 },
+        { q: 'f(x) = sin(2x)', clue: "Aturan rantai: turunan sin dikali turunan (2x).", opts: ["f'(x) = cos(2x)", "f'(x) = 2cos(2x)", "f'(x) = -2cos(2x)"], ans: 1 },
+        { q: 'f(x) = e³ˣ', clue: "Turunan e^u dikalikan dengan turunan dari u.", opts: ["f'(x) = 3e³ˣ", "f'(x) = e³ˣ", "f'(x) = 3xe³ˣ"], ans: 0 },
+        { q: 'f(x) = (x+1)²', clue: "Jabarkan dahulu menjadi x² + 2x + 1.", opts: ["f'(x) = 2(x+1)", "f'(x) = x+1", "f'(x) = 2x+1"], ans: 0 },
+        { q: 'f(x) = x sin(x)', clue: "Aturan perkalian (Product Rule): u'v + uv'", opts: ["f'(x) = cos(x)", "f'(x) = sin(x) + xcos(x)", "f'(x) = sin(x) - xcos(x)"], ans: 1 },
+        { q: 'f(x) = 1/x', clue: "Ubah bentuknya menjadi x⁻¹ lalu gunakan aturan pangkat.", opts: ["f'(x) = -1/x²", "f'(x) = 1/x²", "f'(x) = -x⁻¹"], ans: 0 },
+        { q: 'f(x) = √x', clue: "Ubah bentuk menjadi x pangkat (1/2), lalu turunkan.", opts: ["f'(x) = 1/√x", "f'(x) = 1 / (2√x)", "f'(x) = 2/√x"], ans: 1 },
+        { q: 'f(x) = 5ln(x)', clue: "Kalikan 5 dengan turunan ln(x).", opts: ["f'(x) = 5/x", "f'(x) = 1/5x", "f'(x) = 5x"], ans: 0 },
+        { q: 'f(x) = tan(x)', clue: "Turunan tangen adalah secan kuadrat.", opts: ["f'(x) = cot(x)", "f'(x) = sec²(x)", "f'(x) = sec(x)"], ans: 1 },
+        { q: 'f(x) = cos(3x)', clue: "Turunan kosinus negatif, kalikan turunan dalam (3).", opts: ["f'(x) = -3sin(3x)", "f'(x) = 3sin(3x)", "f'(x) = -sin(3x)"], ans: 0 },
+        { q: 'f(x) = e^(x²)', clue: "Turunan e^(x²) dikali turunan eksponennya (x²).", opts: ["f'(x) = 2xe^(x²)", "f'(x) = e^(x²)", "f'(x) = x²eˣ"], ans: 0 },
+        { q: 'f(x) = 1/x²', clue: "Ubah ke bentuk x⁻² sebelum diturunkan.", opts: ["f'(x) = -1/x³", "f'(x) = -2/x³", "f'(x) = 2/x³"], ans: 1 },
+        { q: 'f(x) = 2ˣ', clue: "Turunan basis angka eksponensial memunculkan ln(basis).", opts: ["f'(x) = x2ˣ⁻¹", "f'(x) = 2ˣ", "f'(x) = 2ˣln(2)"], ans: 2 },
+        { q: 'f(x) = sin(x) + cos(x)', clue: "Terapkan aturan penjumlahan biasa.", opts: ["f'(x) = cos(x) - sin(x)", "f'(x) = -cos(x) + sin(x)", "f'(x) = cos(x) + sin(x)"], ans: 0 }
+      ],
+      sulit: [
+        { q: 'f(x) = sin²(x)', clue: "Bentuk lain (sin(x))². Gunakan aturan rantai.", opts: ["f'(x) = cos²(x)", "f'(x) = 2sin(x)", "f'(x) = 2sin(x)cos(x)"], ans: 2 },
+        { q: 'f(x) = ln(x² + 1)', clue: "Turunan dalam dibagi dengan bagian dalam itu sendiri.", opts: ["f'(x) = 1/(x²+1)", "f'(x) = 2x/(x²+1)", "f'(x) = 2xln(x²+1)"], ans: 1 },
+        { q: 'f(x) = x/(x+1)', clue: "Aturan pembagian (Quotient Rule): (u'v - uv') / v².", opts: ["f'(x) = 1/(x+1)²", "f'(x) = x/(x+1)²", "f'(x) = -1/(x+1)²"], ans: 0 },
+        { q: 'f(x) = x²eˣ', clue: "Gunakan aturan perkalian (Product Rule).", opts: ["f'(x) = 2xeˣ", "f'(x) = x²eˣ + 2x", "f'(x) = xeˣ(x+2)"], ans: 2 },
+        { q: 'f(x) = √(2x+1)', clue: "Aturan rantai pada (2x+1) pangkat 1/2.", opts: ["f'(x) = 1 / √(2x+1)", "f'(x) = 1 / (2√(2x+1))", "f'(x) = 2 / √(2x+1)"], ans: 0 },
+        { q: 'f(x) = tan(2x)', clue: "Turunan tan adalah sec², kalikan turunan sudutnya.", opts: ["f'(x) = sec²(2x)", "f'(x) = 2sec²(2x)", "f'(x) = 2cot(2x)"], ans: 1 },
+        { q: 'f(x) = e^sin(x)', clue: "Aturan rantai: kalikan e^sin(x) dengan turunan sin(x).", opts: ["f'(x) = cos(x)e^sin(x)", "f'(x) = e^cos(x)", "f'(x) = -cos(x)e^sin(x)"], ans: 0 },
+        { q: 'f(x) = x ln(x)', clue: "Aturan perkalian: 1*ln(x) + x*(1/x).", opts: ["f'(x) = ln(x) + 1", "f'(x) = 1", "f'(x) = ln(x) + x"], ans: 0 },
+        { q: 'f(x) = sec(x)', clue: "Ini rumus khusus trigonometri.", opts: ["f'(x) = sec²(x)", "f'(x) = tan(x)", "f'(x) = sec(x)tan(x)"], ans: 2 },
+        { q: 'f(x) = sin(x)/x', clue: "Aturan pembagian (Quotient Rule).", opts: ["f'(x) = cos(x)/x", "f'(x) = (xcos(x) - sin(x))/x²", "f'(x) = (sin(x) - xcos(x))/x²"], ans: 1 },
+        { q: 'f(x) = (3x² - 1)³', clue: "Aturan rantai: pangkat turun dikali turunan dalam.", opts: ["f'(x) = 9x(3x²-1)²", "f'(x) = 18x(3x²-1)²", "f'(x) = 18x²(3x²-1)²"], ans: 1 },
+        { q: 'f(x) = ln(sin(x))', clue: "Turunan sin(x) dibagi sin(x).", opts: ["f'(x) = cos(x)", "f'(x) = cot(x)", "f'(x) = tan(x)"], ans: 1 },
+        { q: 'f(x) = xˣ', clue: "Turunan logaritmik, ambil ln pada kedua sisi terlebih dahulu.", opts: ["f'(x) = xˣ", "f'(x) = xˣ(1 - ln(x))", "f'(x) = xˣ(1 + ln(x))"], ans: 2 },
+        { q: 'f(x) = eˣ/x', clue: "Gunakan aturan pembagian.", opts: ["f'(x) = eˣ(x-1)/x²", "f'(x) = eˣ/x²", "f'(x) = eˣ(1-x)/x²"], ans: 0 },
+        { q: 'f(x) = cos(x³)', clue: "Sudutnya yang x³, bukan fungsinya. Terapkan aturan rantai.", opts: ["f'(x) = -3x²sin(x³)", "f'(x) = 3x²sin(x³)", "f'(x) = -sin(3x²)\\)"], ans: 0 }
+      ]
+    };
+
+    let highestUnlocked = 1;
+    let activeLevelKey = '';
+    let activeCards = [];
+    let current = 0;
+    let score = 0;
+    let lives = 5;
+    let cluesRemaining = 4;
+    let hasAnswered = false;
+    let clueUsedThisQuestion = false;
+
+    // NAVIGASI
+    function goToLandingPage() {
+      document.getElementById('homeScreen').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('flex');
+      
+      const landing = document.getElementById('landingScreen');
+      landing.classList.remove('hidden');
+      landing.classList.add('flex', 'animate-in');
+    }
+
+    function goToLevelSelection() {
+      document.getElementById('landingScreen').classList.add('hidden');
+      document.getElementById('landingScreen').classList.remove('flex');
+      
+      updateHomeScreenUI();
+      const home = document.getElementById('homeScreen');
+      home.classList.remove('hidden');
+      home.classList.add('flex', 'animate-in');
+      lucide.createIcons();
+    }
+
+    function updateHomeScreenUI() {
+      const btnSedang = document.getElementById('btnSedang');
+      const iconSedang = document.getElementById('iconSedang');
+      const textSedang = document.getElementById('textSedang');
+      const descSedang = document.getElementById('descSedang');
+
+      const btnSulit = document.getElementById('btnSulit');
+      const iconSulit = document.getElementById('iconSulit');
+      const textSulit = document.getElementById('textSulit');
+      const descSulit = document.getElementById('descSulit');
+
+      if (highestUnlocked >= 2) {
+        btnSedang.disabled = false;
+        btnSedang.className = "w-full landscape:flex-1 py-5 px-4 rounded-2xl flex flex-col items-center gap-2 transition-all hover:scale-105 active:scale-95 shadow-lg glass-glow relative overflow-hidden group cursor-pointer";
+        iconSedang.setAttribute('data-lucide', 'flame');
+        iconSedang.parentElement.className = "text-yellow-400 bg-yellow-900/40 p-3 rounded-full group-hover:scale-110 transition-transform";
+        textSedang.className = "text-xl font-extrabold text-yellow-300 uppercase tracking-widest";
+        descSedang.className = "text-xs opacity-70 text-white font-semibold";
+        descSedang.textContent = "Kombinasi & Trigonometri";
+      }
+
+      if (highestUnlocked >= 3) {
+        btnSulit.disabled = false;
+        btnSulit.className = "w-full landscape:flex-1 py-5 px-4 rounded-2xl flex flex-col items-center gap-2 transition-all hover:scale-105 active:scale-95 shadow-lg glass-glow relative overflow-hidden group cursor-pointer";
+        iconSulit.setAttribute('data-lucide', 'skull');
+        iconSulit.parentElement.className = "text-red-400 bg-red-900/40 p-3 rounded-full group-hover:scale-110 transition-transform";
+        textSulit.className = "text-xl font-extrabold text-red-400 uppercase tracking-widest";
+        descSulit.className = "text-xs opacity-70 text-white font-semibold";
+        descSulit.textContent = "Aturan Rantai Kompleks";
+      }
+    }
+
+    function goToHome() {
+      document.getElementById('endScreen').classList.add('hidden');
+      document.getElementById('endScreen').classList.remove('flex');
+      document.getElementById('gameArea').classList.add('hidden');
+      document.getElementById('gameArea').classList.remove('flex');
+      goToLevelSelection();
+    }
+
+    function startGame(levelKey) {
+      activeLevelKey = levelKey;
+      activeCards = quizData[levelKey];
+      
+      document.getElementById('currentLevelDisplay').textContent = levelKey.toUpperCase();
+      document.getElementById('endLevelTag').textContent = levelKey.toUpperCase();
+
+      const lvlDisplay = document.getElementById('currentLevelDisplay');
+      if(levelKey === 'mudah') lvlDisplay.className = "text-green-300 font-bold";
+      if(levelKey === 'sedang') lvlDisplay.className = "text-yellow-300 font-bold";
+      if(levelKey === 'sulit') lvlDisplay.className = "text-red-300 font-bold";
+
+      document.getElementById('homeScreen').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('flex');
+      
+      const gameArea = document.getElementById('gameArea');
+      gameArea.classList.remove('hidden');
+      gameArea.classList.add('flex', 'animate-in');
+      
+      resetState();
+    }
+
+    function restartLevel() {
+      document.getElementById('endScreen').classList.add('hidden');
+      document.getElementById('endScreen').classList.remove('flex');
+      const gameArea = document.getElementById('gameArea');
+      gameArea.classList.remove('hidden');
+      gameArea.classList.add('flex');
+      resetState();
+    }
+
+    // MODAL EXIT
+    function showExitModal() {
+      const modal = document.getElementById('exitModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function hideExitModal() {
+      const modal = document.getElementById('exitModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmExit() {
+      hideExitModal();
+      goToHome();
+    }
+
+    function resetState() {
+      current = 0;
+      score = 0;
+      
+      if (activeLevelKey === 'mudah') { lives = 5; cluesRemaining = 4; } 
+      else if (activeLevelKey === 'sedang') { lives = 4; cluesRemaining = 3; } 
+      else if (activeLevelKey === 'sulit') { lives = 3; cluesRemaining = 2; }
+
+      clueUsedThisQuestion = false;
+      renderLives();
+      renderQuestion();
+    }
+
+    // GAMEPLAY
+    function toggleClue() {
+      const questionInner = document.getElementById('questionInner');
+      const isFlippingToBack = !questionInner.classList.contains('flipped');
+
+      if (isFlippingToBack && !clueUsedThisQuestion) {
+        if (cluesRemaining > 0) {
+          cluesRemaining--;
+          clueUsedThisQuestion = true;
+          updateClueBtnUI();
+        } else return;
+      }
+      
+      const clueBtn = document.getElementById('clueBtn');
+      if(isFlippingToBack) {
+          clueBtn.style.opacity = '0';
+          clueBtn.style.pointerEvents = 'none';
+      } else {
+          clueBtn.style.opacity = '1';
+          clueBtn.style.pointerEvents = 'auto';
+      }
+      
+      questionInner.classList.toggle('flipped');
+    }
+
+    function updateClueBtnUI() {
+      const clueBtnText = document.getElementById('clueBtnText');
+      const clueBtn = document.getElementById('clueBtn');
+
+      if (cluesRemaining > 0) {
+        clueBtn.disabled = false;
+        clueBtnText.textContent = `PETUNJUK (${cluesRemaining}x)`;
+      } else if (clueUsedThisQuestion) {
+        clueBtn.disabled = false;
+        clueBtnText.textContent = `PETUNJUK (0x)`;
+      } else {
+        clueBtn.disabled = true;
+        clueBtnText.textContent = `HABIS`;
+      }
+    }
+
+    function renderLives() {
+      const container = document.getElementById('livesContainer');
+      container.innerHTML = '';
+      let maxLives = activeLevelKey === 'sedang' ? 4 : (activeLevelKey === 'sulit' ? 3 : 5);
+
+      for (let i = 0; i < maxLives; i++) {
+        const heart = document.createElement('span');
+        heart.id = `heart-${i}`;
+        heart.className = 'inline-block transition-transform text-red-500 drop-shadow-[0_0_3px_rgba(239,68,68,0.8)]';
+        heart.innerHTML = i < lives ? '<i data-lucide="heart" fill="currentColor" style="width:20px;height:20px;"></i>' : '<i data-lucide="heart" style="width:20px;height:20px; color:rgba(255,255,255,0.2)"></i>';
+        container.appendChild(heart);
+      }
+      lucide.createIcons();
+    }
+
+    function breakHeartAnimation(index) {
+      const targetHeart = document.getElementById(`heart-${index}`);
+      if (!targetHeart) return;
+      targetHeart.innerHTML = '<i data-lucide="heart-crack" class="text-red-400" style="width:20px;height:20px;"></i>';
+      lucide.createIcons();
+      targetHeart.classList.add('heart-break');
+      setTimeout(() => {
+        targetHeart.innerHTML = '<i data-lucide="heart" style="width:20px;height:20px; color:rgba(255,255,255,0.2)"></i>';
+        lucide.createIcons();
+        targetHeart.classList.remove('heart-break');
+      }, 600);
+    }
+
+    function triggerCelebration() {
+      const container = document.getElementById('celebrationContainer');
+      const pop = document.createElement('div');
+      pop.className = 'celebration-pop';
+      pop.style.fontFamily = "'Caveat', cursive";
+      pop.innerHTML = `🎉 +10 🎉`;
+      container.appendChild(pop);
+      setTimeout(() => { pop.remove(); }, 1200);
+    }
+
+    function renderQuestion() {
+      hasAnswered = false;
+      clueUsedThisQuestion = false;
+      const card = activeCards[current];
+
+      document.getElementById('questionText').textContent = card.q;
+      document.getElementById('clueText').textContent = card.clue;
+      document.getElementById('counter').textContent = `SOAL ${current + 1} DARI 15`;
+      document.getElementById('scoreDisplay').innerHTML = `SKOR: <span class="text-white">${score}</span>`;
+      
+      updateClueBtnUI();
+      
+      // Pastikan kartu menghadap depan
+      document.getElementById('questionInner').classList.remove('flipped');
+      const clueBtn = document.getElementById('clueBtn');
+      clueBtn.style.opacity = '1';
+      clueBtn.style.pointerEvents = 'auto';
+      
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.classList.add('hidden');
+      nextBtn.classList.remove('flex');
+      
+      const statusIcon = document.getElementById('statusIcon');
+      statusIcon.style.opacity = '0';
+      statusIcon.innerHTML = '';
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+      
+      const letters = ['A', 'B', 'C'];
+      card.opts.forEach((opt, index) => {
+        const btn = document.createElement('button');
+        btn.className = "btn-option w-full rounded-xl flex items-center shadow-md relative group h-14 sm:h-16 cursor-pointer outline-none focus:outline-none";
+        
+        btn.innerHTML = `
+          <div class="btn-letter h-full w-12 sm:w-14 flex items-center justify-center flex-shrink-0">
+             <span class="text-lg sm:text-xl font-bold opacity-80">${letters[index]}</span>
+          </div>
+          <div class="flex-grow h-full flex items-center px-4 font-math text-2xl sm:text-3xl font-bold tracking-wider">
+             ${opt}
+          </div>
+          <div class="result-icon opacity-0 transition-opacity absolute right-4"></div>
+        `;
+        
+        btn.onclick = () => selectOption(index, btn, card.ans);
+        optionsContainer.appendChild(btn);
+      });
+      lucide.createIcons();
+    }
+
+    function selectOption(selectedIndex, clickedBtn, correctIndex) {
+      if (hasAnswered) return;
+      hasAnswered = true;
+
+      const questionInner = document.getElementById('questionInner');
+      if (questionInner.classList.contains('flipped')) questionInner.classList.remove('flipped');
+
+      const clueBtn = document.getElementById('clueBtn');
+      clueBtn.style.opacity = '0';
+      clueBtn.style.pointerEvents = 'none';
+
+      const isCorrect = selectedIndex === correctIndex;
+      const allBtns = document.querySelectorAll('.btn-option');
+      const statusIcon = document.getElementById('statusIcon');
+
+      if (isCorrect) {
+        score += 10;
+        document.getElementById('scoreDisplay').innerHTML = `SKOR: <span class="text-white">${score}</span>`;
+        triggerCelebration();
+      } else {
+        lives--;
+        breakHeartAnimation(lives); 
+      }
+
+      allBtns.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.style.cursor = 'default';
+        const iconContainer = btn.querySelector('.result-icon');
+        
+        if (idx === correctIndex) {
+          btn.style.background = "rgba(74, 222, 128, 0.15)";
+          btn.style.borderColor = "rgba(74, 222, 128, 0.8)";
+          btn.style.boxShadow = "0 0 15px rgba(74,222,128,0.3)";
+          btn.querySelector('.btn-letter').style.background = "rgba(74, 222, 128, 0.3)";
+          iconContainer.innerHTML = `<i data-lucide="check-circle-2" class="text-green-400" style="width:24px;height:24px;"></i>`;
+          iconContainer.style.opacity = '1';
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.style.background = "rgba(239, 68, 68, 0.15)";
+          btn.style.borderColor = "rgba(239, 68, 68, 0.8)";
+          btn.querySelector('.btn-letter').style.background = "rgba(239, 68, 68, 0.3)";
+          btn.classList.add('shake-animation');
+          iconContainer.innerHTML = `<i data-lucide="x-circle" class="text-red-400" style="width:24px;height:24px;"></i>`;
+          iconContainer.style.opacity = '1';
+        } else {
+          btn.style.opacity = '0.4';
+        }
+      });
+
+      statusIcon.style.opacity = '1';
+      if (isCorrect) {
+        statusIcon.innerHTML = `<div class="bg-green-500 px-6 py-1.5 rounded-full text-green-950 font-extrabold uppercase tracking-widest shadow-[0_0_15px_rgba(74,222,128,0.5)]">Tepat Sekali!</div>`;
+      } else {
+        statusIcon.innerHTML = `<div class="bg-red-500 px-6 py-1.5 rounded-full text-red-100 font-extrabold uppercase tracking-widest shadow-[0_0_15px_rgba(239,68,68,0.5)]">Kurang Tepat</div>`;
+      }
+
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.classList.add('flex');
+      
+      if (lives <= 0 || current >= activeCards.length - 1) {
+        nextBtn.innerHTML = `Hasil <i data-lucide="flag" style="width:16px;height:16px;"></i>`;
+      } else {
+        nextBtn.innerHTML = `Lanjut <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>`;
+      }
+      lucide.createIcons();
+    }
+
+    function nextQuestion() {
+      if (!hasAnswered) return;
+      if (lives <= 0 || current >= activeCards.length - 1) {
+        showEndScreen();
+      } else {
+        current++;
+        const gameArea = document.getElementById('gameArea');
+        gameArea.classList.remove('animate-in');
+        void gameArea.offsetWidth; 
+        gameArea.classList.add('animate-in');
+        renderQuestion();
+      }
+    }
+
+    // EVALUASI KELULUSAN
+    function showEndScreen() {
+      document.getElementById('gameArea').classList.add('hidden');
+      const endScreen = document.getElementById('endScreen');
+      endScreen.classList.remove('hidden');
+      endScreen.classList.add('flex');
+      
+      document.getElementById('finalScore').textContent = score;
+      document.getElementById('endLevelTag').textContent = activeLevelKey.toUpperCase();
+
+      const title = document.getElementById('endTitle');
+      const subtitle = document.getElementById('endSubtitle');
+      const passingInfo = document.getElementById('passingInfo');
+      const btnContainer = document.getElementById('endButtons');
+      const endIcon = document.getElementById('endIcon');
+      
+      btnContainer.innerHTML = '';
+      
+      let buttonsHTML = `
+        <button onclick="goToHome()" class="flex-1 py-3 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-all hover:scale-105 active:scale-95 border border-white/30 uppercase tracking-widest" style="background: rgba(255,255,255,0.05);">
+          <i data-lucide="map" style="width:18px;height:18px;"></i> Peta Level 
+        </button>
+        <button onclick="restartLevel()" class="flex-1 py-3 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-all hover:scale-105 active:scale-95 shadow-lg border border-yellow-500/50 uppercase tracking-widest" style="background: rgba(250, 204, 21, 0.2); color: #fde047;">
+          <i data-lucide="rotate-ccw" style="width:18px;height:18px;"></i> Ulangi 
+        </button>
+      `;
+
+      let passed = score >= 130;
+      let nextLevelKey = '';
+      
+      if (activeLevelKey === 'mudah') nextLevelKey = 'sedang';
+      if (activeLevelKey === 'sedang') nextLevelKey = 'sulit';
+
+      if (lives <= 0) {
+        endIcon.setAttribute('data-lucide', 'frown');
+        endIcon.className = "text-red-400 relative z-10";
+        endIcon.previousElementSibling.className = "absolute inset-0 bg-red-500 blur-xl opacity-30 rounded-full";
+        
+        title.textContent = "GAME OVER!";
+        title.style.color = "#fca5a5"; 
+        subtitle.textContent = "Nyawa Anda telah habis.";
+        passingInfo.className = "py-2 px-3 rounded-xl border border-red-500/50 bg-red-500/20 text-red-200 text-sm font-bold text-center";
+        passingInfo.innerHTML = "Gagal (Min. 130 Poin)";
+      } else if (passed) {
+        endIcon.setAttribute('data-lucide', 'award');
+        endIcon.className = "text-green-400 relative z-10";
+        endIcon.previousElementSibling.className = "absolute inset-0 bg-green-500 blur-xl opacity-30 rounded-full";
+        
+        title.textContent = "LUAR BIASA!";
+        title.style.color = "#86efac"; 
+        
+        if (nextLevelKey) {
+          subtitle.textContent = `Tahap ${activeLevelKey.toUpperCase()} berhasil ditaklukkan!`;
+          passingInfo.className = "py-2 px-3 rounded-xl border border-green-500/50 bg-green-500/20 text-green-200 text-xs sm:text-sm font-bold text-center flex flex-col gap-1";
+          passingInfo.innerHTML = `<span>Lulus Target (130+ Poin)</span><span class="text-white">Tahap ${nextLevelKey.toUpperCase()} Terbuka! 🔓</span>`;
+          
+          if (nextLevelKey === 'sedang' && highestUnlocked < 2) highestUnlocked = 2;
+          if (nextLevelKey === 'sulit' && highestUnlocked < 3) highestUnlocked = 3;
+          
+          buttonsHTML = `
+            <button onclick="startGame('${nextLevelKey}')" class="w-full mb-1 py-3 px-4 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 transition-all shadow-[0_0_15px_rgba(74,222,128,0.4)] bg-green-500 text-green-950 uppercase tracking-widest hover:scale-105">
+              Lanjut ${nextLevelKey} <i data-lucide="unlock" style="width:18px;height:18px;"></i>
+            </button>
+          ` + buttonsHTML;
+        } else {
+          subtitle.textContent = "Seluruh tantangan kalkulus selesai!";
+          passingInfo.className = "py-3 px-3 rounded-xl border border-yellow-500/50 bg-yellow-500/20 text-yellow-200 text-sm font-extrabold text-center";
+          passingInfo.innerHTML = "🏆 MASTER KALKULUS 🏆<br>Anda sangat luar biasa!";
+        }
+      } else {
+        endIcon.setAttribute('data-lucide', 'alert-circle');
+        endIcon.className = "text-yellow-400 relative z-10";
+        endIcon.previousElementSibling.className = "absolute inset-0 bg-yellow-500 blur-xl opacity-30 rounded-full";
+        
+        title.textContent = "SEDIKIT LAGI!";
+        title.style.color = "#fde047"; 
+        subtitle.textContent = "Skor belum cukup untuk tahap selanjutnya.";
+        passingInfo.className = "py-2 px-3 rounded-xl border border-yellow-500/50 bg-yellow-500/20 text-yellow-100 text-sm font-bold text-center";
+        let pointsNeeded = 130 - score;
+        passingInfo.innerHTML = `Butuh <span class="text-yellow-400">${pointsNeeded}</span> poin lagi.`;
+      }
+
+      btnContainer.innerHTML = buttonsHTML;
+      lucide.createIcons();
+    }
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
